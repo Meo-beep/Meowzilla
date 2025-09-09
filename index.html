@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Meowzilla Minecraft Server</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #101820; color: #f0f0f0; margin: 0; }
+    .container { max-width: 900px; margin: auto; padding: 20px; }
+    h1, h2 { color: #2ecc71; }
+    .card { background: #182430; padding: 15px; border-radius: 8px; margin-bottom: 20px; }
+    ul { padding-left: 20px; }
+    .ip { font-weight: bold; color: #ffcc00; font-size: 18px; }
+    .banner { width: 100%; border-radius: 8px; margin-bottom: 20px; }
+    .btn { display: inline-block; margin-top: 10px; padding: 8px 14px; border-radius: 6px; background: #2ecc71; color: #101820; font-weight: bold; cursor: pointer; border: none; }
+    .btn-secondary { background: #3498db; color: #fff; }
+    .status-box { margin-top: 15px; padding: 10px; border-radius: 6px; background: #0f1a24; }
+    .online { color: #2ecc71; font-weight: bold; }
+    .offline { color: #e74c3c; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <img src="https://static.planetminecraft.com/files/banner/1744_banner.jpg" alt="Meowzilla Banner" class="banner">
+
+    <h1>Meowzilla Minecraft Server</h1>
+
+    <div class="card">
+      <h2>IP Server</h2>
+      <p class="ip" id="server-ip">meowzilla.mcviet.fun</p>
+      <button class="btn" onclick="copyIP()">📋 Copy IP</button>
+      <button class="btn btn-secondary" onclick="joinServer()">🚀 Join Server</button>
+
+      <div class="status-box">
+        <div>Trạng thái: <span id="status-text">Đang kiểm tra...</span></div>
+        <div>Người chơi: <span id="players-text">—</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Luật lệ</h2>
+      <ul>
+        <li>Không cheat/hack/x-ray.</li>
+        <li>Không spam hoặc xúc phạm người chơi khác.</li>
+        <li>Không phá hoại công trình của người khác.</li>
+        <li>Tôn trọng admin và mọi người trong server.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Các lệnh cơ bản</h2>
+      <ul>
+        <li><code>/spawn</code> - Trở về điểm spawn.</li>
+        <li><code>/home</code> - Dịch chuyển về nhà.</li>
+        <li><code>/sethome</code> - Đặt vị trí nhà.</li>
+        <li><code>/tpa [tên]</code> - Gửi yêu cầu dịch chuyển.</li>
+        <li><code>/warp [địa điểm]</code> - Dịch chuyển nhanh.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Sự kiện</h2>
+      <ul>
+        <li>Event PvP hàng tuần.</li>
+        <li>Săn kho báu vào cuối tuần.</li>
+        <li>Parkour Challenge mỗi tháng.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Plugins sử dụng</h2>
+      <ul>
+        <li>EssentialsX - Các lệnh cơ bản.</li>
+        <li>GriefPrevention - Chống phá hoại.</li>
+        <li>Vault - Quản lý kinh tế.</li>
+        <li>Jobs Reborn - Hệ thống nghề nghiệp.</li>
+        <li>EliteMobs - Boss và quái đặc biệt.</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <script>
+    function copyIP() {
+      const ip = document.getElementById("server-ip").textContent;
+      navigator.clipboard.writeText(ip).then(() => {
+        alert("Đã copy IP: " + ip);
+      });
+    }
+
+    function joinServer() {
+      const ip = document.getElementById("server-ip").textContent;
+      window.location.href = "minecraft://" + ip;
+    }
+
+    async function checkStatus() {
+      const ip = document.getElementById("server-ip").textContent;
+      try {
+        const res = await fetch(`https://api.mcsrvstat.us/2/${ip}`);
+        const data = await res.json();
+        if (data.online) {
+          document.getElementById("status-text").textContent = "Online";
+          document.getElementById("status-text").className = "online";
+          document.getElementById("players-text").textContent = `${data.players.online} / ${data.players.max}`;
+        } else {
+          document.getElementById("status-text").textContent = "Offline";
+          document.getElementById("status-text").className = "offline";
+          document.getElementById("players-text").textContent = "0";
+        }
+      } catch (e) {
+        document.getElementById("status-text").textContent = "Không thể kiểm tra";
+        document.getElementById("players-text").textContent = "—";
+      }
+    }
+
+    checkStatus();
+  </script>
+</body>
+</html>
